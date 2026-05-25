@@ -2,6 +2,7 @@
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
   const scoreEl = document.getElementById('score');
+  const highScoreEl = document.getElementById('highScore');
   const overlay = document.getElementById('overlay');
   const finalScoreEl = document.getElementById('finalScore');
   const restartBtn = document.getElementById('restartBtn');
@@ -17,6 +18,7 @@
   let direction = 'RIGHT';
   let nextDirection = 'RIGHT';
   let score = 0;
+  let highScore = parseInt(localStorage.getItem('snakeHighScore') || '0');
   let running = false;
   let gameOver = false;
   let gameLoopId = null;
@@ -34,6 +36,7 @@
     gameOver = false;
     running = true;
     scoreEl.textContent = '0';
+    highScoreEl.textContent = highScore;
     overlay.classList.remove('show');
     spawnFood();
     draw();
@@ -196,6 +199,11 @@
   function endGame() {
     gameOver = true;
     running = false;
+    if (score > highScore) {
+      highScore = score;
+      localStorage.setItem('snakeHighScore', highScore);
+      highScoreEl.textContent = highScore;
+    }
     finalScoreEl.textContent = score;
     overlay.classList.add('show');
   }
